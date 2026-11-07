@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id "jacoco"
-    id 'info.solidsoft.pitest' version '1.7.4'
+    id 'info.solidsoft.pitest' version '1.19.0-rc.3'
 }
 
 group = 're.forestier.edu'
