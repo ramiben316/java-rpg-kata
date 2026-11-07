@@ -93,7 +93,99 @@ public class UnitTests {
         p.removeMoney(100);
         assertThat(p.money, is(0));
     }
+    @Test
+    @DisplayName("addXp returns true and gives an item only when the level goes up")
+    void testAddXpLevelUp() {
+        player p = new player("a", "b", "ARCHER", 0, new ArrayList<>());
 
+        boolean noLevelUp = UpdatePlayer.addXp(p, 9);
+        assertThat(noLevelUp, is(false));
+        assertThat(p.inventory.size(), is(0));
+
+        boolean levelUp = UpdatePlayer.addXp(p, 1);
+        assertThat(levelUp, is(true));
+        assertThat(p.inventory.size(), is(1));
+    }
+
+    @Test
+    @DisplayName("End of turn: KO, half hp, above half and over max hp")
+    void testNoHealing() {
+        player ko = new player("a", "b", "DWARF", 0, new ArrayList<>());
+        ko.healthpoints = 100;
+        ko.currenthealthpoints = 0;
+        UpdatePlayer.majFinDeTour(ko);
+        assertThat(ko.currenthealthpoints, is(0));
+
+        player half = new player("a", "b", "DWARF", 0, new ArrayList<>());
+        half.healthpoints = 100;
+        half.currenthealthpoints = 50;
+        UpdatePlayer.majFinDeTour(half);
+        assertThat(half.currenthealthpoints, is(50));
+
+        player above = new player("a", "b", "DWARF", 0, new ArrayList<>());
+        above.healthpoints = 100;
+        above.currenthealthpoints = 99;
+        UpdatePlayer.majFinDeTour(above);
+        assertThat(above.currenthealthpoints, is(99));
+
+        player over = new player("a", "b", "ARCHER", 0, new ArrayList<>());
+        over.healthpoints = 100;
+        over.currenthealthpoints = 150;
+        UpdatePlayer.majFinDeTour(over);
+        assertThat(over.currenthealthpoints, is(100));
+    }
+
+    @Test
+    @DisplayName("End of turn: dwarf under half hp heals 1, or 2 with Holy Elixir")
+    void testDwarfHealing() {
+        player p = new player("a", "b", "DWARF", 0, new ArrayList<>());
+        p.healthpoints = 100;
+        p.currenthealthpoints = 10;
+        UpdatePlayer.majFinDeTour(p);
+        assertThat(p.currenthealthpoints, is(11));
+
+        player withElixir = new player("a", "b", "DWARF", 0, new ArrayList<>());
+        withElixir.healthpoints = 100;
+        withElixir.currenthealthpoints = 10;
+        withElixir.inventory.add("Holy Elixir");
+        UpdatePlayer.majFinDeTour(withElixir);
+        assertThat(withElixir.currenthealthpoints, is(12));
+    }
+
+    @Test
+    @DisplayName("End of turn: archer under half hp heals 1, more with Magic Bow")
+    void testArcherHealing() {
+        player p = new player("a", "b", "ARCHER", 0, new ArrayList<>());
+        p.healthpoints = 100;
+        p.currenthealthpoints = 10;
+        UpdatePlayer.majFinDeTour(p);
+        assertThat(p.currenthealthpoints, is(11));
+
+        player withBow = new player("a", "b", "ARCHER", 0, new ArrayList<>());
+        withBow.healthpoints = 100;
+        withBow.currenthealthpoints = 40;
+        withBow.inventory.add("Magic Bow");
+        UpdatePlayer.majFinDeTour(withBow);
+        // 40 + 1 = 41, then 41 + (41 / 8 - 1) = 45
+        assertThat(withBow.currenthealthpoints, is(45));
+    }
+
+    @Test
+    @DisplayName("End of turn: adventurer heals 1 below level 3 and 2 from level 3")
+    void testAdventurerHealing() {
+        player level1 = new player("a", "b", "ADVENTURER", 0, new ArrayList<>());
+        level1.healthpoints = 100;
+        level1.currenthealthpoints = 10;
+        UpdatePlayer.majFinDeTour(level1);
+        assertThat(level1.currenthealthpoints, is(11));
+
+        player level3 = new player("a", "b", "ADVENTURER", 0, new ArrayList<>());
+        UpdatePlayer.addXp(level3, 27);
+        level3.healthpoints = 100;
+        level3.currenthealthpoints = 10;
+        UpdatePlayer.majFinDeTour(level3);
+        assertThat(level3.currenthealthpoints, is(12));
+    }
 
 
 }
