@@ -65,9 +65,6 @@ public class UnitTests {
     }
 
 
-
-    // ---------- money ----------
-
     @Test
     @DisplayName("addMoney adds to the balance")
     void addMoney() {
@@ -79,7 +76,7 @@ public class UnitTests {
     }
 
     @Test
-    @DisplayName("removeMoney subtracts from the balance")
+    @DisplayName("removing money subtracts from the balance")
     void removeMoney() {
         player p = new player("a", "b", "DWARF", 100, new ArrayList<>());
         p.removeMoney(30);
@@ -87,14 +84,14 @@ public class UnitTests {
     }
 
     @Test
-    @DisplayName("removeMoney can bring the balance to exactly zero")
+    @DisplayName("removing money brings the balance to zero")
     void removeMoneyToZero() {
         player p = new player("a", "b", "DWARF", 100, new ArrayList<>());
         p.removeMoney(100);
         assertThat(p.money, is(0));
     }
     @Test
-    @DisplayName("addXp returns true and gives an item only when the level goes up")
+    @DisplayName("adding exp returns true and gives an item only when the level goes up")
     void testAddXpLevelUp() {
         player p = new player("a", "b", "ARCHER", 0, new ArrayList<>());
 
@@ -187,5 +184,44 @@ public class UnitTests {
         assertThat(level3.currenthealthpoints, is(12));
     }
 
+    @Test
+    @DisplayName("Level changes exactly at 10, 27, 57 and 111 xp")
+    void testLevels() {
+        player p = new player("a", "b", "ARCHER", 0, new ArrayList<>());
 
+        UpdatePlayer.addXp(p, 9);
+        assertThat(p.retrieveLevel(), is(1));
+        UpdatePlayer.addXp(p, 1);
+        assertThat(p.retrieveLevel(), is(2));
+        UpdatePlayer.addXp(p, 16);
+        assertThat(p.retrieveLevel(), is(2));
+        UpdatePlayer.addXp(p, 1);
+        assertThat(p.retrieveLevel(), is(3));
+        UpdatePlayer.addXp(p, 29);
+        assertThat(p.retrieveLevel(), is(3));
+        UpdatePlayer.addXp(p, 1);
+        assertThat(p.retrieveLevel(), is(4));
+        UpdatePlayer.addXp(p, 53);
+        assertThat(p.retrieveLevel(), is(4));
+        UpdatePlayer.addXp(p, 1);
+        assertThat(p.retrieveLevel(), is(5));
+    }
+
+    @Test
+    @DisplayName("afficherJoueur prints name, level, abilities and inventory")
+    void testAffichage() {
+        player p = new player("Flo", "Gnognak", "DWARF", 0, new ArrayList<>());
+        p.abilities = new HashMap<>();
+        p.abilities.put("ATK", 3);
+        p.inventory = new ArrayList<>(List.of("Sword", "Shield"));
+
+        String expected = "Joueur Gnognak joué par Flo"
+                + "\nNiveau : 1 (XP totale : 0)"
+                + "\n\nCapacités :"
+                + "\n   ATK : 3"
+                + "\n\nInventaire :"
+                + "\n   Sword"
+                + "\n   Shield";
+        assertThat(Affichage.afficherJoueur(p), is(expected));
+    }
 }
