@@ -26,3 +26,6 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+pitest {
+    junit5PluginVersion = '1.2.3'
+}
