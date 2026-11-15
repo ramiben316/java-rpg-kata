@@ -235,4 +235,32 @@ public class UnitTests {
         assertThat(p.abilities.get("DEF"), is(1));
         assertThat(p.abilities.get("CHA"), is(2));
     }
+    @Test
+    @DisplayName("XP getter returns updated XP")
+    void testXpGetter() {
+        player p = new player("a", "b", "ARCHER", 0, new ArrayList<>());
+
+        UpdatePlayer.addXp(p, 5);
+
+        assertThat(p.getXp(), is(5));
+    }
+
+    @Test
+    @DisplayName("KO player displays KO message")
+    void testKoMessage() {
+        player p = new player("a", "b", "DWARF", 0, new ArrayList<>());
+        p.currenthealthpoints = 0;
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream original = System.out;
+
+        try {
+            System.setOut(new PrintStream(output));
+            UpdatePlayer.majFinDeTour(p);
+        } finally {
+            System.setOut(original);
+        }
+
+        assertThat(output.toString().trim(), is("Le joueur est KO !"));
+    }
 }
