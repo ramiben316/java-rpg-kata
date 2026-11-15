@@ -224,4 +224,15 @@ public class UnitTests {
                 + "\n   Shield";
         assertThat(Affichage.afficherJoueur(p), is(expected));
     }
+
+
+    @Test
+    void testArcherLevel2Abilities() {
+        player p = new player("a", "b", "ARCHER", 0, new ArrayList<>());
+
+        UpdatePlayer.addXp(p, 10);
+
+        assertThat(p.abilities.get("DEF"), is(1));
+        assertThat(p.abilities.get("CHA"), is(2));
+    }
 }
