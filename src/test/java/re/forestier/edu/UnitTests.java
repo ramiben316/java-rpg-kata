@@ -263,4 +263,16 @@ public class UnitTests {
 
         assertThat(output.toString().trim(), is("Le joueur est KO !"));
     }
+
+    @Test
+    @DisplayName("Adventurer abilities upgrade at level 2")
+    void testAdventurerLevel2Abilities() {
+        player p = new player("a", "b", "ADVENTURER", 0, new ArrayList<>());
+
+
+        assertThat(p.abilities.get("INT"), is(1));
+        UpdatePlayer.addXp(p, 10);
+
+        assertThat(p.retrieveLevel(), is(2));
+    }
 }
