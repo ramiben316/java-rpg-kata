@@ -31,9 +31,12 @@ public class UpdatePlayer {
 
         adventurer.put(1, abilityMap(
                 new String[]{"INT", "DEF", "ATK", "CHA"},
-                new int[]{2, 1, 3, 3}));
+                new int[]{1, 1, 3, 2}));
 
-        adventurer.put(2, new HashMap<>());
+        adventurer.put(2, abilityMap(
+                new String[]{"INT", "CHA"},
+                new int[]{2, 3}));
+
 
         adventurer.put(3, abilityMap(
                 new String[]{"ATK", "ALC"},
