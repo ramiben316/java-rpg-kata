@@ -275,4 +275,33 @@ public class UnitTests {
 
         assertThat(p.retrieveLevel(), is(2));
     }
+    @Test
+    @DisplayName("Goblin abilities at levels 1 to 5")
+    void testGoblinAbilities() {
+        player p = new player("a", "b", "GOBLIN", 0, new ArrayList<>());
+
+        // Level 1
+        assertThat(p.getAvatarClass(), is("GOBLIN"));
+        assertThat(p.abilities.get("INT"), is(2));
+        assertThat(p.abilities.get("ATK"), is(2));
+        assertThat(p.abilities.get("ALC"), is(1));
+
+        // Level 2
+        UpdatePlayer.addXp(p, 10);
+        assertThat(p.abilities.get("ATK"), is(3));
+        assertThat(p.abilities.get("ALC"), is(4));
+
+        // Level 3
+        UpdatePlayer.addXp(p, 17);
+        assertThat(p.abilities.get("VIS"), is(1));
+
+        // Level 4
+        UpdatePlayer.addXp(p, 30);
+        assertThat(p.abilities.get("DEF"), is(1));
+
+        // Level 5
+        UpdatePlayer.addXp(p, 54);
+        assertThat(p.abilities.get("DEF"), is(2));
+        assertThat(p.abilities.get("ATK"), is(4));
+    }
 }
