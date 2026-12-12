@@ -1,0 +1,15 @@
+# Gob
+
+*Joué par* **Flo**
+**Classe :** GOBLIN
+**Niveau :** 1
+**XP totale :** 0
+**Argent :** 50
+
+## Capacités
+* **ATK** : 2
+
+## Inventaire
+* **Sword** — Sharp blade (poids : 3, valeur : 10)
+
+**Poids porté :** 3 / 100
