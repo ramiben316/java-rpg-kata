@@ -1,6 +1,7 @@
 package re.forestier.edu;
 
 import org.junit.jupiter.api.*;
+import re.forestier.edu.rpg.Inventory;
 import re.forestier.edu.rpg.Affichage;
 import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.player;
@@ -345,5 +346,24 @@ public class UnitTests {
                 + "**Poids porté :** 3 / 100";
         assertThat(Affichage.afficherJoueurMarkdown(p), is(expected));
     }
+    @Test
+    @DisplayName("Inventory indexed insertion respects weight limit")
+    void testInventoryAddAtIndex() {
+        Inventory inventory = new Inventory(5);
 
+        Item sword = new Item("Sword", "Blade", 3, 10);
+        Item potion = new Item("Potion", "Healing", 2, 5);
+        Item stone = new Item("Stone", "Heavy", 1, 1);
+
+        inventory.add(sword);
+        inventory.add(0, potion);
+
+        assertThat(inventory.get(0), is(potion));
+        assertThat(inventory.getCurrentWeight(), is(5));
+
+        assertThrows(IllegalStateException.class,
+                () -> inventory.add(1, stone));
+
+        assertThat(inventory.size(), is(2));
+    }
 }
